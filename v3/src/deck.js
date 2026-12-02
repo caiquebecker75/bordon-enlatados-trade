@@ -22,6 +22,16 @@
     const t0=performance.now();(function p(t){const f=Math.min(1,(t-t0)/1200);el.textContent=fmt(alvo*(1-Math.pow(1-f,3)));if(f<1)requestAnimationFrame(p);})(t0);
   }
 
+  /* celular: depois de trocar de aba, a fita mostra a aba escolhida e a página volta para o começo do painel */
+  function celAba(st,k){const fita=st.bts[0]&&st.bts[0].parentNode,b=st.bts[k],p=st.pns[k];if(!fita||!b)return;if(window.__celGd)window.__celGd();
+    fita.scrollTo({left:Math.max(0,b.offsetLeft-fita.offsetLeft-22),behavior:'smooth'});
+    if(p){const y=p.getBoundingClientRect().top-fita.offsetHeight-10;if(y<0)scrollBy({top:y});}}
+  /* celular: a fita de abas usa a cor de fundo da própria tela */
+  function celFundo(){$$('.abas-bts').forEach(f=>{let e=f.closest('.tela'),c='';while(e&&(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')){c=getComputedStyle(e).backgroundColor;e=e.parentElement;}f.style.setProperty('--fundo-aba',c);});}
+  celFundo();
+  /* celular: a gôndola inteira cabe na largura da tela */
+  function celGondola(){$$('.gd').forEach(g=>{g.style.zoom='';if(!html.classList.contains('cel'))return;const t=g.closest('.tela');const cs=getComputedStyle(t);const larg=t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const w=g.offsetWidth;if(w>larg)g.style.zoom=(larg/w).toFixed(3);});}
+  window.__celGd=celGondola;celGondola();addEventListener('resize',celGondola);addEventListener('load',celGondola);
   /* abas com temporizador: abrem sozinhas, uma por vez; o primeiro clique de verdade para tudo */
   const grupos=$$('[data-abas]').map(g=>{
     const bts=$$('.aba',g),pns=$$('.painel',g);
@@ -29,12 +39,12 @@
     function mostra(i){st.i=i;g.dataset.on=i;bts.forEach((b,k)=>{b.classList.toggle('on',k===i);b.style.setProperty('--t','0s');b.classList.remove('corre');});pns.forEach((p,k)=>p.classList.toggle('on',k===i));
       pns[i]&&pns[i].querySelectorAll('[data-conta]').forEach(contar);}
     st.mostra=mostra;
-    st.agenda=function(){clearTimeout(st.timer);if(st.parado||modoPdf)return;
+    st.agenda=function(){clearTimeout(st.timer);if(st.parado||modoPdf||html.classList.contains('cel'))return;
       const txt=(pns[st.i]&&pns[st.i].textContent||'').trim().split(/\s+/).length;const ms=Math.max(5000,Math.min(14000,txt*260));
       const b=bts[st.i];if(b){b.style.setProperty('--t',ms+'ms');void b.offsetWidth;b.classList.add('corre');}
       st.timer=setTimeout(()=>{mostra((st.i+1)%bts.length);st.agenda();},ms);};
     st.para=function(){st.parado=true;clearTimeout(st.timer);bts.forEach(b=>b.classList.remove('corre'));g.classList.add('parado');};
-    bts.forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();st.para();mostra(k);}));
+    bts.forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();st.para();mostra(k);if(html.classList.contains('cel'))celAba(st,k);}));
     mostra(0);return st;
   });
   function iniciaTimers(t){grupos.forEach(st=>{if(t.contains(st.g)&&!st.parado){st.mostra(0);st.agenda();}else clearTimeout(st.timer);});}
@@ -81,7 +91,7 @@
   const alvo=v=>{const k=telas.findIndex(t=>t.dataset.tela===v);return k>=0?k:+v;};
   $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ir(alvo(b.dataset.ir));}));
   /* data-aba-ir: um botão dentro de um painel abre outra aba do mesmo grupo */
-  $$('[data-aba-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const st=grupos.find(s=>s.g.contains(b));if(st){st.para();st.mostra(+b.dataset.abaIr);}}));
+  $$('[data-aba-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const st=grupos.find(s=>s.g.contains(b));if(st){st.para();st.mostra(+b.dataset.abaIr);if(html.classList.contains('cel'))celAba(st,+b.dataset.abaIr);}}));
   addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n))ir(n-1);});
 
   /* sumário (tecla M) */

@@ -1,9 +1,10 @@
 
 /* ===== celular e tablet estreito: telas empilhadas, sem escala e sem rolagem lateral ===== */
-html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
+html.cel{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
+html.cel body{height:auto;overflow:visible;overflow-x:clip;background:var(--paper)}
 .cel #wrap{position:static;overflow:visible;background:none}
 .cel #stage{position:static;width:auto;height:auto;margin:0;transform:none!important;overflow:visible}
-.cel .tela{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;filter:none;transition:none;padding:22px 22px 34px;min-height:0;overflow:hidden}
+.cel .tela{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;filter:none;transition:none;padding:22px 22px 34px;min-height:0;overflow:hidden;overflow:clip}
 .cel .tela::before,.cel .grao,.cel #topoBt,.cel #rodape,.cel #cursor,.cel #anel,.cel #fala,.cel .clique{display:none!important}
 .cel .anima{opacity:1;transform:none;transition:none}
 .cel .ic .tr{stroke-dashoffset:0}
@@ -39,11 +40,6 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel .mk-n{font-size:64px}
 .cel .mk-seta{display:none}
 .cel .sh-num b{font-size:90px}
-.cel .abas-bts{flex-wrap:wrap}
-.cel .aba{padding:10px 12px;min-height:44px}
-.cel .painel{display:block!important;margin-bottom:22px;border-left:3px solid var(--am);padding-left:12px}
-.cel .painel.grade,.cel .painel.flex{display:block!important}
-.cel .abas-bts{display:none}
 .cel .mis-latas img{height:110px}
 .cel .br-topo,.cel .pl-topo,.cel .pc-topo,.cel .ca-topo,.cel .at-topo,.cel .gd-topo{display:block}
 .cel .br-real{max-width:100%;margin-top:10px}
@@ -79,7 +75,7 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel .tela *{max-width:100%}
 .cel .gd,.cel .gd *{max-width:none}
 .cel #sumario{display:none}
-.cel body,.cel #wrap{overflow-x:hidden}
+.cel #wrap{overflow:visible;overflow-x:clip}
 .cel .botao{font-size:14px;min-height:44px}
 .cel .rc-g,.cel .pq-g,.cel .in-g,.cel .mp-g{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
 .cel .in-frase{font-size:34px!important}.cel .in-aspas{font-size:120px;height:50px}
@@ -110,3 +106,43 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel .b2-lado{flex-wrap:wrap}
 .cel .q-uma .q-logos .q-eb,.cel .ag-barras span,.cel .teoria.mini{font-size:14px}
 .cel .teoria.mini b{font-size:12px}
+
+/* v3.4 · celular com abas de verdade: uma aba por vez, fita de abas que rola de lado e gruda no topo */
+.cel .painel:not(.on){display:none!important}
+.cel .painel.grade.on,.cel .painel.flex.on{display:block!important}
+.cel .painel.on{animation:entra .4s ease both}
+.cel .abas-bts{display:flex!important;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  position:sticky;top:0;z-index:20;margin:0 -22px 16px;padding:10px 22px;max-width:none!important;width:calc(100% + 44px);box-sizing:border-box;border-bottom:0;background:var(--fundo-aba,var(--paper));box-shadow:0 8px 14px -10px rgba(0,0,0,.35)}
+.cel .abas-bts::-webkit-scrollbar{display:none}
+.cel .aba{flex:0 0 auto;min-height:44px;padding:10px 14px;font-size:14px;opacity:1;border:1.5px solid currentColor;border-radius:999px;white-space:nowrap;background:transparent}
+.cel .aba:not(.on){opacity:.7}
+.cel .aba::after{display:none}
+.cel .escuro .aba.on,.cel .ap .aba.on{background:var(--am);color:var(--ink);border-color:var(--am)}
+.cel .claro .aba.on,.cel .papel .aba.on,.cel .amarelo .aba.on{background:var(--ink);color:var(--am);border-color:var(--ink)}
+/* v3.4b · ajustes por tela */
+.cel .ap .abas-bts{background:var(--ap-vinho)!important}
+/* peças: fita de miniaturas que rola de lado */
+.cel .pecas5 .pz-fita{display:flex!important;gap:8px}
+.cel .pz-bt{flex:0 0 100px;width:100px;border:0;border-top:3px solid var(--g);border-radius:0;white-space:normal;padding:6px 4px 7px;background:rgba(247,241,227,.06)}
+.cel .pz-bt img{height:46px;width:100%;max-width:none}
+.cel .pz-bt span{font-size:14px;min-height:30px;line-height:1.1}
+.cel .escuro .pz-bt.on{background:var(--am);color:var(--ink);border-top-color:var(--am)}
+.cel .pz-leg span{font-size:14px}
+.cel .pz-midia{height:auto}
+.cel .pz-midia .p1-main{height:260px;flex:none}
+/* calendário: rótulos legíveis */
+.cel .c5-m small,.cel .c5-dica,.cel .c5-leg span{font-size:14px}
+/* cronograma: nomes das linhas ficam fixos e a grade desliza */
+.cel .cr-pp .cr-nm{position:sticky;left:0;z-index:3;background:var(--ink-2);box-shadow:8px 0 10px -8px rgba(0,0,0,.6)}
+.cel .cr-ze .cr-zg,.cel .cr-ze .cr-zl>b{position:sticky;left:0;z-index:3;background:var(--ink-2)}
+.cel .cr-pp,.cel .cr-ze{position:relative;padding-top:26px}
+.cel .cr-pp::before,.cel .cr-ze::before{content:'Deslize a grade para o lado \2192';position:absolute;top:0;left:0;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--am)}
+/* telas soltas */
+.cel .b2-lado img{height:110px!important;width:auto!important}
+.cel .q-dif .seq span{font-size:16px;flex:1 1 30%;padding:10px 2px;letter-spacing:0}
+.cel .dg-passos{grid-template-columns:1fr!important}
+.cel .dg-passos>div{min-height:0}
+.cel .gd-esq{overflow:visible;min-width:0}
+.cel .gd-test img{height:22px!important;width:auto!important}
+.cel .ap-arte.alta,.cel .ap-arte.red{width:auto!important;height:auto!important;max-height:440px;max-width:100%;margin:0 auto;display:block}
+.cel .gd-cab{display:block}.cel .gd-cab span{display:block;margin-top:2px}
