@@ -24,3 +24,10 @@ A teoria aparece como etiqueta "Teoria" dentro de cada tela, não em tela própr
 ## Fontes de material
 KV "Mais que bom", logomarca e Manual de Identidade Visual de embalagem enviados pela Friboi (latas recortadas do manual e do KV).
 Dados de mercado e teorias com a fonte no pé de cada tela.
+
+## Versões publicadas
+- `/v2/`: versão apresentada à Friboi em 25/11/2026 (27 telas, KV evoluído e peças em 3D). Congelada.
+- `/v3/` (02/12/2026): v2 + pedidos do e-mail da Friboi de 26 e 27/11: capítulo extra "Bordon Alta Proteína" (7 telas: abertura com o KV oficial, estratégia, linha e cronograma, duas rotas, peças de lançamento, degustação e sell-out, medir e decidir), tela de defesa do QR do promotor e calendário com "Tipo da ação" e a linha Alta Proteína. 35 telas, PDF de 69 páginas.
+  - Fonte do capítulo: planejamento "Bordon Alta Proteína | Complemento ao plano de trade 2027" (Google Docs) e a apresentação do marketing (App Alta Proteina_Dez_Trade.pdf, guardada no HD em Downloads/bordon-alta-proteina).
+  - Artes das peças em `v3/assets/ap/arte-*.jpg`, montadas por `v3/fonte/artes_ap.py` com recortes do KV; troque pelos arquivos da criação com o mesmo nome quando chegarem.
+  - Montar: `cd v3 && python3 fonte/calendario.py && python3 fonte/build.py`.
