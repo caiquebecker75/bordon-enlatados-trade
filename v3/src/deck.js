@@ -77,7 +77,11 @@
 
   $('#ant').addEventListener('click',e=>{e.stopPropagation();ir(atual-1);});
   $('#prox').addEventListener('click',e=>{e.stopPropagation();ir(atual+1);});
-  $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ir(+b.dataset.ir);}));
+  /* data-ir: número da tela ou o nome em data-tela */
+  const alvo=v=>{const k=telas.findIndex(t=>t.dataset.tela===v);return k>=0?k:+v;};
+  $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ir(alvo(b.dataset.ir));}));
+  /* data-aba-ir: um botão dentro de um painel abre outra aba do mesmo grupo */
+  $$('[data-aba-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const st=grupos.find(s=>s.g.contains(b));if(st){st.para();st.mostra(+b.dataset.abaIr);}}));
   addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n))ir(n-1);});
 
   /* sumário (tecla M) */
@@ -159,9 +163,16 @@
   }
 })();
 
-/* v2.2: miniaturas das telas de peça trocam a imagem principal */
-document.querySelectorAll('.peca1').forEach(function(sec){
-  var main=sec.querySelector('.p1-main');
-  sec.querySelectorAll('.p1-th').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
-    sec.querySelectorAll('.p1-th').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); main.src=b.dataset.src;});});
+/* v2.2/v5: miniaturas trocam a imagem principal do mesmo painel (ou da mesma tela) */
+document.querySelectorAll('.p1-th').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var box=b.closest('.painel')||b.closest('.tela'); var main=box.querySelector('.p1-main');
+  box.querySelectorAll('.p1-th').forEach(function(x){x.classList.toggle('on',x===b);}); main.src=b.dataset.src;});});
+
+/* v5: pilhas de KV (um appeal por receita) giram enquanto a tela está ativa; a lista de nomes acompanha */
+document.querySelectorAll('.kg-pilha').forEach(function(pi){
+  var sec=pi.closest('.tela'), ims=pi.querySelectorAll('img'), nomes=sec.querySelectorAll('.kg-nomes li'), i=0, tm=0;
+  if(document.documentElement.classList.contains('pdf'))return;
+  function vai(k){ims[i].classList.toggle('on',false); if(nomes[i])nomes[i].classList.toggle('on',false); i=k; ims[i].classList.toggle('on',true); if(nomes[i])nomes[i].classList.toggle('on',true);}
+  nomes.forEach(function(li,k){li.addEventListener('click',function(e){e.stopPropagation();vai(k);});});
+  new MutationObserver(function(){if(sec.classList.contains('ativa')){if(!tm)tm=setInterval(function(){vai((i+1)%ims.length);},1600);}else{clearInterval(tm);tm=0;}}).observe(sec,{attributes:true,attributeFilter:['class']});
 });

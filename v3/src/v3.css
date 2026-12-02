@@ -7,9 +7,9 @@
 .ap h2 em{color:var(--ap-am)}
 .ap .lead,.ap p{color:#FFE9DC}
 .ap .fonte{color:#FFE9DC;opacity:.65}
-.ap-tag{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--ap-vm);color:#fff;padding:7px 12px;margin-right:190px}
+.ap-tag{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--ap-vm);color:#fff;padding:7px 12px;margin-right:190px}
 .pdf .ap-tag,.cel .ap-tag{margin-right:0}
-.ap-eb{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ap-am)}
+.ap-eb{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ap-am)}
 .ap .abas-bts{border-color:rgba(255,246,238,.2)}
 .ap .aba{color:#FFF6EE}
 .ap .aba.on{background:var(--ap-am);color:#1c0103}
@@ -59,7 +59,7 @@
 .tela.ativa .al-l:nth-child(2) img{animation-delay:2.1s}.tela.ativa .al-l:nth-child(3) img{animation-delay:2.7s}
 @keyframes flutua2{50%{transform:translateY(-8px)}}
 .al-l b{font-family:var(--titulo);font-weight:900;font-size:24px;text-transform:uppercase;line-height:1.05;margin-top:8px}
-.al-l span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-am)}
+.al-l span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ap-am)}
 .al-tempo{position:relative;height:190px;margin-top:30px}
 .al-trilho{position:absolute;left:0;right:0;top:14px;height:6px;background:rgba(255,246,238,.18)}
 .al-prog{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ap-am);transition:width 1.6s cubic-bezier(.2,.7,.2,1) .8s}
@@ -86,7 +86,7 @@
 .ar-uf p{grid-column:1/3;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ap-am)}
 .ar-dl{display:grid;grid-template-columns:170px 1fr;border-top:2px solid rgba(255,246,238,.2)}
 .ar-dl dt,.ar-dl dd{padding:12px 0;border-bottom:2px solid rgba(255,246,238,.14)}
-.ar-dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-am);padding-top:15px}
+.ar-dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ap-am);padding-top:15px}
 .ar-dl dd{font-size:16.5px;line-height:1.42;color:#FFF6EE}
 .ar-cl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cl{border:2px solid rgba(255,246,238,.25);padding:22px;display:flex;flex-direction:column;gap:8px}
@@ -94,7 +94,7 @@
 .cl .mono{color:#FFF6EE;opacity:.8}
 .cl p{font-size:16px;line-height:1.42}
 .ar-regra{margin-top:18px;background:var(--ap-am);color:#1c0103!important;padding:14px 20px;font-size:17px}
-.ar-regra b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.ar-regra b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 
 /* peças */
 .ap-p{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}
@@ -110,7 +110,7 @@
 .ap-estr span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ap-am)}
 .ap-dl{display:grid;grid-template-columns:110px 1fr;border-top:2px solid rgba(255,246,238,.2)}
 .ap-dl dt,.ap-dl dd{padding:9px 0;border-bottom:1px solid rgba(255,246,238,.14)}
-.ap-dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-am);padding-top:11px}
+.ap-dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ap-am);padding-top:11px}
 .ap-dl dd{font-size:15.5px;line-height:1.4;color:#FFF6EE}
 
 /* ativação */
@@ -141,7 +141,7 @@
 .ac-regras b{font-family:var(--titulo);font-weight:900;font-size:56px;line-height:.9;color:var(--ap-am)}
 .ac-regras span{font-size:15px;line-height:1.3}
 .ac-medir{grid-column:1/3;background:var(--ap-am);color:#1c0103!important;padding:14px 20px;font-size:17px}
-.ac-medir b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.ac-medir b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 
 /* medir e decidir */
 .ap-medir h2{font-size:56px}
