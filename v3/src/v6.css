@@ -9,7 +9,7 @@
 .capa6.ativa .c6-logo{opacity:1;transform:none}
 .capa6 .c6-brilho{position:absolute;left:50%;top:52%;width:42%;height:40%;background:radial-gradient(closest-side,rgba(255,190,120,.22),rgba(255,190,120,0));mix-blend-mode:screen;animation:c6pulsa 4.5s ease-in-out infinite}
 @keyframes c6pulsa{0%,100%{opacity:.55}50%{opacity:1}}
-.capa6 .c6-txt{position:absolute;left:80px;top:178px;width:790px;color:#fff}
+.capa6 .c6-txt{position:absolute;left:80px;top:226px;width:790px;color:#fff}
 .capa6 .eyebrow{color:#FFE9DC}
 .capa6 .eyebrow b{color:var(--ap-am)}
 .capa6 h1{font-family:var(--titulo);font-weight:900;font-size:88px;line-height:.9;text-transform:uppercase;margin:20px 0 22px;white-space:nowrap;letter-spacing:-.01em}
@@ -19,7 +19,7 @@
 .capa6 .c6-num div{display:flex;flex-direction:column;gap:4px;border-top:3px solid var(--ap-vm);padding-top:10px;min-width:110px}
 .capa6 .c6-num b{font-family:var(--titulo);font-weight:900;font-size:46px;line-height:1;color:#fff}
 .capa6 .c6-num span{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#FFE9DC;opacity:.85}
-.capa6 .c6-acoes{display:flex;gap:14px;align-items:center}
+.capa6 .c6-acoes{display:flex;gap:14px;align-items:center;margin-top:36px}
 .capa6 .botao{color:#fff}
 .capa6 .botao.cheio{background:var(--ap-am);color:#1c0103;border-color:var(--ap-am)}
 .capa6 .botao.leve{border-color:rgba(255,255,255,.4);font-size:12px;padding:12px 16px}
@@ -197,3 +197,7 @@
 .cel .ap3d .m6-fotos{left:6px;right:6px;bottom:6px;gap:4px;overflow-x:auto;justify-content:flex-start}
 .cel .ap3d .m6-th{width:52px;height:42px;flex:none;border-radius:6px}
 .cel .e6-pecas{align-items:stretch}
+
+/* PDF: capa sem animação de entrada (o logo saía no meio do fade) */
+.pdf .capa6 .c6-logo{transition:none!important;opacity:1!important;transform:none!important}
+.pdf .capa6 .c6-bg{transition:none!important;transform:none!important}
