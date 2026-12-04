@@ -291,7 +291,8 @@ if __name__ == '__main__':
     for i, P in enumerate(PECAS):
         open(os.path.join(S, P['arq'] + '.html'), 'w', encoding='utf-8').write(html_peca(P, i, 6))
     open(os.path.join(S, 's02j-ap3d-gondola.html'), 'w', encoding='utf-8').write(html_gondola())
-    open(os.path.join(S, 's02d-ap3d-enxoval.html'), 'w', encoding='utf-8').write(html_enxoval())
+    # enxoval em escala saiu do deck a pedido do Mauricio (04/12); fica guardado em _fora
+    open(os.path.join(S, '_fora', 's02d-ap3d-enxoval.html'), 'w', encoding='utf-8').write(html_enxoval())
     open(os.path.join(S, 's02k-ap3d-montagem.html'), 'w', encoding='utf-8').write(html_montagem())
     open(os.path.join(S, 's02l-ap3d-ar.html'), 'w', encoding='utf-8').write(html_ar())
     print('telas de peça escritas')
